@@ -1,6 +1,6 @@
 # MSE-6 Control Panel
 
-A static, Star Wars-inspired status dashboard for the MSE-6 mouse droid. The current UI is a display-only preview: subsystem indicators start offline, and power controls are disabled until ESP32 communication is implemented.
+A Star Wars-inspired status dashboard for the MSE-6 mouse droid. Startup and shutdown run a visual simulation that steps the six subsystem cards through offline, booting, and online states. The simulation does not connect to or send commands to the ESP32.
 
 ## Run locally
 

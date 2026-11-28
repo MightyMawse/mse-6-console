@@ -27,8 +27,8 @@
 
         <section class="link-card" aria-label="ESP32 connection status">
           <div class="link-card-top"><span class="tiny-led" aria-hidden="true"></span><span>CONTROL LINK</span></div>
-          <strong>STANDBY</strong>
-          <p>Awaiting ESP32 connection</p>
+          <strong id="connection-state">SIMULATION</strong>
+          <p>No ESP32 connection</p>
           <div class="link-rule"><span></span></div>
         </section>
       </aside>
@@ -45,8 +45,8 @@
           <section class="summary-strip" aria-label="System summary">
             <div class="summary-title"><span class="summary-icon" aria-hidden="true">+</span><span>SYSTEM OVERVIEW</span></div>
             <div class="summary-metric"><span class="metric-value">06</span><span class="metric-label">SUBSYSTEMS</span></div>
-            <div class="summary-metric"><span class="metric-value online-value">00</span><span class="metric-label">ONLINE</span></div>
-            <div class="summary-status"><span class="status-light" aria-hidden="true"></span><span>AWAITING TELEMETRY</span></div>
+            <div class="summary-metric"><span class="metric-value online-value" id="online-count">00</span><span class="metric-label">ONLINE</span></div>
+            <div class="summary-status state-offline" id="summary-status" role="status" aria-live="polite"><span class="status-light" aria-hidden="true"></span><span id="summary-message">SIMULATION READY</span></div>
           </section>
 
           <section class="power-panel" aria-labelledby="power-title">
@@ -54,17 +54,17 @@
               <div class="power-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v9m6.36-6.36a9 9 0 1 1-12.72 0" /></svg>
               </div>
-              <div><h2 id="power-title">Power controls</h2><p class="panel-note">Control link required to operate the unit.</p></div>
+              <div><h2 id="power-title">Power controls</h2><p class="panel-note">Demo controls only; no ESP32 commands are sent.</p></div>
             </div>
             <div class="power-actions">
-              <button class="power-button startup" type="button" disabled aria-describedby="power-note">
+              <button class="power-button startup" id="startup-button" type="button" aria-describedby="power-note">
                 <span class="button-symbol" aria-hidden="true">⏻</span><span>Startup</span><span class="button-arrow" aria-hidden="true">↗</span>
               </button>
-              <button class="power-button shutdown" type="button" disabled aria-describedby="power-note">
+              <button class="power-button shutdown" id="shutdown-button" type="button" disabled aria-describedby="power-note">
                 <span class="button-symbol" aria-hidden="true">■</span><span>Shutdown</span><span class="button-arrow" aria-hidden="true">↗</span>
               </button>
             </div>
-            <p class="power-note" id="power-note"><span class="note-led" aria-hidden="true"></span>CONTROLS DISABLED <span class="note-divider">/</span> ESP32 INTEGRATION PENDING</p>
+            <p class="power-note" id="power-note"><span class="note-led" aria-hidden="true"></span>SIMULATION ONLY <span class="note-divider">/</span> NO ESP32 CONNECTION</p>
           </section>
 
           <section class="systems-section" id="status" aria-labelledby="systems-title">
@@ -73,32 +73,32 @@
             </div>
 
             <div class="system-grid">
-              <article class="system-card" aria-label="IMU subsystem: offline">
+              <article class="system-card is-offline" aria-label="IMU subsystem: offline">
                 <div class="card-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4 26 10v12L16 28 6 22V10zM16 4v12m10-6-10 6-10-6m10 6v12"/><circle cx="16" cy="16" r="3"/></svg></span></div>
                 <div class="system-copy"><span class="system-type">MOTION SENSING</span><h3>IMU</h3></div>
                 <div class="card-bottom"><span class="system-status is-offline"><i aria-hidden="true"></i>OFFLINE</span><span class="telemetry">NO SIGNAL</span></div>
               </article>
-              <article class="system-card" aria-label="Motor 1 subsystem: offline">
+              <article class="system-card is-offline" aria-label="Motor 1 subsystem: offline">
                 <div class="card-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2m0-18-2 2M9 23l-2 2"/></svg></span></div>
                 <div class="system-copy"><span class="system-type">DRIVE ASSEMBLY</span><h3>Motor 1</h3></div>
                 <div class="card-bottom"><span class="system-status is-offline"><i aria-hidden="true"></i>OFFLINE</span><span class="telemetry">NO SIGNAL</span></div>
               </article>
-              <article class="system-card" aria-label="Motor 2 subsystem: offline">
+              <article class="system-card is-offline" aria-label="Motor 2 subsystem: offline">
                 <div class="card-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2m0-18-2 2M9 23l-2 2"/></svg></span></div>
                 <div class="system-copy"><span class="system-type">DRIVE ASSEMBLY</span><h3>Motor 2</h3></div>
                 <div class="card-bottom"><span class="system-status is-offline"><i aria-hidden="true"></i>OFFLINE</span><span class="telemetry">NO SIGNAL</span></div>
               </article>
-              <article class="system-card" aria-label="Servo subsystem: offline">
+              <article class="system-card is-offline" aria-label="Servo subsystem: offline">
                 <div class="card-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="10" cy="22" r="4"/><path d="m13 19 10-10m-3-3 6 6m-4-9v4m7 2h-4M6 27h20"/><circle cx="23" cy="9" r="2"/></svg></span></div>
                 <div class="system-copy"><span class="system-type">AUXILIARY ACTUATION</span><h3>Servo</h3></div>
                 <div class="card-bottom"><span class="system-status is-offline"><i aria-hidden="true"></i>OFFLINE</span><span class="telemetry">NO SIGNAL</span></div>
               </article>
-              <article class="system-card" aria-label="Speaker subsystem: offline">
+              <article class="system-card is-offline" aria-label="Speaker subsystem: offline">
                 <div class="card-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 13h6l8-6v18l-8-6H5zM23 12a6 6 0 0 1 0 8m3-12a10 10 0 0 1 0 16"/></svg></span></div>
                 <div class="system-copy"><span class="system-type">AUDIO OUTPUT</span><h3>Speaker</h3></div>
                 <div class="card-bottom"><span class="system-status is-offline"><i aria-hidden="true"></i>OFFLINE</span><span class="telemetry">NO SIGNAL</span></div>
               </article>
-              <article class="system-card" aria-label="Ultrasonic subsystem: offline">
+              <article class="system-card is-offline" aria-label="Ultrasonic subsystem: offline">
                 <div class="card-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="2"/><path d="M10 10a8.5 8.5 0 0 0 0 12m12-12a8.5 8.5 0 0 1 0 12M6 6a14 14 0 0 0 0 20m20-20a14 14 0 0 1 0 20"/></svg></span></div>
                 <div class="system-copy"><span class="system-type">RANGE FINDING</span><h3>Ultrasonic</h3></div>
                 <div class="card-bottom"><span class="system-status is-offline"><i aria-hidden="true"></i>OFFLINE</span><span class="telemetry">NO SIGNAL</span></div>
@@ -109,5 +109,6 @@
         </div>
       </main>
     </div>
+    <script src="app.js" defer></script>
   </body>
 </html>
